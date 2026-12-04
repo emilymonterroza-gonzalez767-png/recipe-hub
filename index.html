@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Prep Table | Recipe & Meal Prep Hub</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">The Prep Table</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="savory.html">Savory & Meal Prep</a></li>
+          <li><a href="baking.html">Baking & Sweets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Simple Recipes, Smart Meal Prep</h1>
+        <p>Scale ingredient portions automatically, filter by pan size or prep time, and use built-in kitchen timers right from your browser.</p>
+        <div class="hero-buttons">
+          <a href="savory.html" class="btn btn-primary">Explore Savory Meals</a>
+          <a href="baking.html" class="btn btn-secondary">Browse Baking</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Kitchen Timer</h2>
+      <div class="timer-box">
+        <p id="timer-display">15:00</p>
+        <div class="timer-controls">
+          <button class="btn btn-secondary" onclick="setTimer(10)">10 Min</button>
+          <button class="btn btn-secondary" onclick="setTimer(15)">15 Min</button>
+          <button class="btn btn-secondary" onclick="setTimer(25)">25 Min</button>
+          <button class="btn btn-primary" id="start-timer-btn" onclick="toggleTimer()">Start</button>
+          <button class="btn btn-outline" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Featured Recipes</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge">25 Mins • High Protein</span>
+          <h3>Hot Honey Glazed Chicken Breast</h3>
+          <p>Juicy pan-seared seasoned chicken breasts finished with a sweet-and-spicy hot honey garlic glaze. Ideal for weekly meal prep bowls.</p>
+          <a href="savory.html" class="card-link">View Full Recipe →</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">8-Inch Round Pan</span>
+          <h3>Classic Vanilla Bean Layer Cake</h3>
+          <p>Soft, tender crumb whipped with an electric mixer and baked evenly in an 8-inch round pan.</p>
+          <a href="baking.html" class="card-link">View Full Recipe →</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">13x9 Rectangular Pan</span>
+          <h3>Fudgy Espresso Sheet Brownies</h3>
+          <p>Rich, chewy chocolate brownies baked in a 13x9-inch pan for easy slicing and sharing.</p>
+          <a href="baking.html" class="card-link">View Full Recipe →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 The Prep Table • Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

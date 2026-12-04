@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baking & Sweets | The Prep Table</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">The Prep Table</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="savory.html">Savory & Meal Prep</a></li>
+          <li><a href="baking.html" class="active">Baking & Sweets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>Baking & Sweets</h1>
+    <p class="subtitle">Filter recipes by baking pan size.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterRecipes('all', this)">All Pans</button>
+      <button class="filter-btn" onclick="filterRecipes('round8', this)">8-Inch Round</button>
+      <button class="filter-btn" onclick="filterRecipes('rect13x9', this)">13x9 Rectangular</button>
+    </div>
+
+    <div class="card-grid">
+      <article class="card recipe-card" data-category="round8">
+        <span class="badge">8-Inch Round Pan • 30 Mins</span>
+        <h3>Classic Vanilla Layer Cake</h3>
+        <ul class="ingredient-list">
+          <li>1.5 cups all-purpose flour</li>
+          <li>1 cup granulated sugar</li>
+          <li>0.5 cup unsalted butter, softened</li>
+          <li>2 large eggs & 2 tsp vanilla extract</li>
+        </ul>
+        <p class="instructions"><strong>Steps:</strong> Cream butter and sugar with an electric mixer for 3 minutes. Add eggs and vanilla, fold in dry ingredients, and bake at 350°F for 28–30 minutes.</p>
+      </article>
+
+      <article class="card recipe-card" data-category="rect13x9">
+        <span class="badge">13x9 Rectangular Pan • 25 Mins</span>
+        <h3>Fudgy Espresso Sheet Brownies</h3>
+        <ul class="ingredient-list">
+          <li>1 cup melted butter</li>
+          <li>2 cups sugar & 4 eggs</li>
+          <li>0.75 cup cocoa powder</li>
+          <li>1 cup flour & 1 tsp espresso powder</li>
+        </ul>
+        <p class="instructions"><strong>Steps:</strong> Whisk melted butter, sugar, and eggs until glossy. Fold in cocoa, flour, and espresso powder. Bake in a lined 13x9-inch pan at 350°F for 25 minutes.</p>
+      </article>
+    </div>
+
+    <section class="section">
+      <h2>Add a Quick Recipe Note</h2>
+      <form id="recipe-form" class="recipe-form">
+        <input type="text" id="recipe-title" placeholder="Recipe Name (e.g., Cinnamon Banana Bread)" required />
+        <select id="recipe-pan">
+          <option value="8-Inch Round Pan">8-Inch Round Pan</option>
+          <option value="13x9 Rectangular Pan">13x9 Rectangular Pan</option>
+          <option value="Skillet / Sheet Pan">Skillet / Sheet Pan</option>
+        </select>
+        <textarea id="recipe-notes" rows="3" placeholder="Key ingredients or baking temp..." required></textarea>
+        <button type="submit" class="btn btn-primary">Add to Page</button>
+      </form>
+      <div id="custom-recipes" class="card-grid" style="margin-top: 1.5rem;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 The Prep Table • Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savory & Meal Prep | The Prep Table</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">The Prep Table</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="savory.html" class="active">Savory & Meal Prep</a></li>
+          <li><a href="baking.html">Baking & Sweets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>Savory Mains & Meal Prep</h1>
+    <p class="subtitle">Filter by prep style or scale ingredients for batch cooking.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterRecipes('all', this)">All Recipes</button>
+      <button class="filter-btn" onclick="filterRecipes('quick', this)">Under 30 Mins</button>
+      <button class="filter-btn" onclick="filterRecipes('mealprep', this)">Meal Prep Bowls</button>
+    </div>
+
+    <div class="card-grid">
+      <article class="card recipe-card" data-category="quick mealprep">
+        <span class="badge">25 Mins • Meal Prep</span>
+        <h3>Hot Honey Chicken Breast</h3>
+        <div class="scaler">
+          <span>Batch Size:</span>
+          <button class="scale-btn active" onclick="scaleIngredients(this, 1)">1x (2 Servings)</button>
+          <button class="scale-btn" onclick="scaleIngredients(this, 2)">2x (4 Servings)</button>
+          <button class="scale-btn" onclick="scaleIngredients(this, 3)">3x (6 Servings)</button>
+        </div>
+        <ul class="ingredient-list">
+          <li><span class="qty" data-base="2">2</span> chicken breasts, patted dry</li>
+          <li><span class="qty" data-base="1">1</span> tsp smoked paprika</li>
+          <li><span class="qty" data-base="0.5">0.5</span> tsp garlic powder</li>
+          <li><span class="qty" data-base="2">2</span> tbsp honey</li>
+          <li><span class="qty" data-base="1">1</span> tsp chili flakes or hot sauce</li>
+        </ul>
+        <p class="instructions"><strong>Steps:</strong> Season chicken with paprika, garlic powder, salt, and pepper. Sear 6–7 mins per side until 165°F internal temp, then brush with warm honey and chili.</p>
+      </article>
+
+      <article class="card recipe-card" data-category="mealprep">
+        <span class="badge">35 Mins • Meal Prep</span>
+        <h3>Garlic Herb Roasted Chicken & Veggies</h3>
+        <div class="scaler">
+          <span>Batch Size:</span>
+          <button class="scale-btn active" onclick="scaleIngredients(this, 1)">1x (2 Servings)</button>
+          <button class="scale-btn" onclick="scaleIngredients(this, 2)">2x (4 Servings)</button>
+          <button class="scale-btn" onclick="scaleIngredients(this, 3)">3x (6 Servings)</button>
+        </div>
+        <ul class="ingredient-list">
+          <li><span class="qty" data-base="1">1</span> lb diced chicken breast</li>
+          <li><span class="qty" data-base="2">2</span> cups broccoli florets</li>
+          <li><span class="qty" data-base="1.5">1.5</span> tbsp olive oil</li>
+          <li><span class="qty" data-base="1">1</span> tsp Italian seasoning</li>
+        </ul>
+        <p class="instructions"><strong>Steps:</strong> Toss chicken and broccoli in olive oil and seasoning. Roast at 400°F for 22–25 minutes and divide into meal prep containers.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 The Prep Table • Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
