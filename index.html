@@ -72,6 +72,81 @@
         </article>
       </div>
     </section>
+<section id="community-notes" style="max-width: 800px; margin: 3rem auto; padding: 2rem; background: #fffdf9; border: 1px solid #eadfd3; border-radius: 12px; font-family: inherit;">
+  <h2 style="margin-top: 0; color: #2c241e;">Kitchen Notes &amp; Recipe Requests</h2>
+  <p style="color: #5c5046; margin-bottom: 1.5rem;">Share a cooking tip, review a dish, or request a recipe for the Prep Table.</p>
+
+  <form id="note-form" style="display: grid; gap: 0.85rem; margin-bottom: 2rem;">
+    <input type="text" id="visitor-name" placeholder="Your Name" required style="padding: 0.7rem; border: 1px solid #d6c8b8; border-radius: 8px; font-size: 1rem;">
+    <input type="text" id="recipe-topic" placeholder="Recipe or Dish (e.g., Hot Honey Chicken)" required style="padding: 0.7rem; border: 1px solid #d6c8b8; border-radius: 8px; font-size: 1rem;">
+    <textarea id="visitor-message" rows="3" placeholder="Write your note or recipe request..." required style="padding: 0.7rem; border: 1px solid #d6c8b8; border-radius: 8px; font-size: 1rem;"></textarea>
+    <button type="submit" style="padding: 0.8rem 1.2rem; background: #d96b27; color: #ffffff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;">Post to Community Board</button>
+  </form>
+
+  <div id="notes-list" style="display: grid; gap: 1rem;">
+    <p style="color: #7a6d62;">Loading kitchen notes...</p>
+  </div>
+</section>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDFh2KdOCLkdLISDb0n6FQTK8XLww7PLWQ",
+    authDomain: "prep-table-db.firebaseapp.com",
+    projectId: "prep-table-db",
+    storageBucket: "prep-table-db.firebasestorage.app",
+    messagingSenderId: "884686548731",
+    appId: "1:884686548731:web:d6ec28e53c0131c0c7ca5e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const notesRef = collection(db, "kitchen_notes");
+
+  const form = document.getElementById("note-form");
+  const notesList = document.getElementById("notes-list");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("visitor-name").value.trim();
+    const topic = document.getElementById("recipe-topic").value.trim();
+    const message = document.getElementById("visitor-message").value.trim();
+
+    if (!name || !topic || !message) return;
+
+    await addDoc(notesRef, {
+      name,
+      topic,
+      message,
+      createdAt: serverTimestamp()
+    });
+
+    form.reset();
+  });
+
+  const q = query(notesRef, orderBy("createdAt", "desc"));
+  onSnapshot(q, (snapshot) => {
+    if (snapshot.empty) {
+      notesList.innerHTML = '<p style="color: #7a6d62;">No notes yet—be the first to post one!</p>';
+      return;
+    }
+
+    notesList.innerHTML = "";
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const card = document.createElement("div");
+      card.style.cssText = "padding: 1rem; background: #ffffff; border: 1px solid #eadfd3; border-radius: 8px;";
+      card.innerHTML = `
+        <strong style="color: #d96b27;">${data.topic}</strong>
+        <span style="color: #7a6d62; font-size: 0.9rem;"> — posted by ${data.name}</span>
+        <p style="margin: 0.5rem 0 0; color: #2c241e;">${data.message}</p>
+      `;
+      notesList.appendChild(card);
+    });
+  });
+</script>
   </main>
 
   <footer>
